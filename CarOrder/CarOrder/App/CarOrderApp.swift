@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct CarOrderApp: App {
+    
+    @StateObject private var order = OrderViewModel()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(order)
         }
     }
 }

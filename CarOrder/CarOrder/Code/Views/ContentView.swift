@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @EnvironmentObject var order: OrderViewModel
+    
     var body: some View {
         VStack {
             Image(systemName: "globe")
