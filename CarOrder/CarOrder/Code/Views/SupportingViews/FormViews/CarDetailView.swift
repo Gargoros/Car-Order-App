@@ -9,10 +9,28 @@ import SwiftUI
 
 struct CarDetailView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ZStack {
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color.baseGray)
+                .frame(height: 442)
+            VStack(spacing: 10) {
+                VStack {
+                    Image(.teslaLogo)
+                        .offset(y: 120)
+                    Image(.teslaS)
+                    Image(.teslaTextLogo)
+                        .offset(y: -10)
+                }
+                CarInfoView()
+            }
+            .offset(y: -155)
+        }
+        .padding(.horizontal, 10)
+        .offset(y: 100)
+        .frame(height: 250)
     }
 }
 
-#Preview {
+#Preview(traits: .fixedLayout(width: 400, height: 650)){
     CarDetailView()
 }

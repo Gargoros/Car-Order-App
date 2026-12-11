@@ -9,10 +9,17 @@ import SwiftUI
 
 struct CarInfoView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(alignment: .leading, spacing: 5) {
+            CarInfoBasicView()
+            CarInfoDetailView()
+            CarInfoPhotosView()
+            Spacer()
+        }
+        .frame(height: 320)
+        .padding(.horizontal, 20)
     }
 }
 
-#Preview {
+#Preview(traits: .fixedLayout(width: 400, height: 350)) {
     CarInfoView()
 }
