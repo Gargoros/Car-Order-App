@@ -12,10 +12,17 @@ struct CompleteOrderView: View {
     @EnvironmentObject var order: OrderViewModel
     
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            TopOrderView()
+                .padding(.top, 20)
+            BottomOrderView()
+        }
+        .background(Color.white)
+        .ignoresSafeArea()
     }
 }
 
 #Preview {
     CompleteOrderView()
+        .environmentObject(OrderViewModel())
 }

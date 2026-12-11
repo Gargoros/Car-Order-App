@@ -12,16 +12,31 @@ struct ContentView: View {
     @EnvironmentObject var order: OrderViewModel
     
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack {
+            NavigationStack {
+                ScrollView(.vertical) {
+                    VStack(spacing: 0) {
+                        CarDetailView()
+                            .frame(height: 600)
+                        FormView()
+                            .environmentObject(order)
+                            .frame(height: 450)
+                    }
+                    .padding(.top, 40)
+                }
+                .hideNavigationBar()
+            }
+            CompleteOrderView()
+                .environmentObject(order)
+                .opacity(order.isOrderCompleteVisible ? 1 : 0)
+                .animation(.default, value: order.isOrderCompleteVisible)
+
         }
-        .padding()
+        
     }
 }
 
 #Preview {
     ContentView()
+        .environmentObject(OrderViewModel())
 }
